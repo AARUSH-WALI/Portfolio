@@ -2895,8 +2895,9 @@
         }
         .case-gallery-item img {
             width: 100%;
-            aspect-ratio: 16 / 10;
-            object-fit: cover;
+            aspect-ratio: 16 / 9;
+            object-fit: contain;
+            background: #0B1120;
             display: block;
             transition: transform 0.3s ease;
         }
@@ -3387,6 +3388,13 @@
 
                 <!-- Project 3: MVP Builds -->
                 <div class="project-card reveal reveal-delay-3" data-category="fullstack">
+                    <div class="project-thumb" onclick="openCaseStudy('mvpbuilds')">
+                        <img src="assets/projects/mvpbuilds-preview.jpg" alt="MVP Builds Next.js 16 + Three.js Live Platform" loading="lazy">
+                        <div class="project-thumb-overlay">
+                            <span class="project-thumb-pill">Next.js 16 + Three.js</span>
+                            <span class="project-thumb-pill">Click for Case Study</span>
+                        </div>
+                    </div>
                     <div class="project-top">
                         <div class="project-icon">⚡</div>
                         <div class="project-links">
@@ -4823,8 +4831,9 @@
                 ],
                 metrics: ['200+ Pre-Rendered Routes', '₹0 File Egress Liability', '3,110+ Official PYQs', '41 Interactive GIS Maps', '62 Exam Presets'],
                 gallery: [
-                    { src: 'assets/projects/editodoc-preview.jpg', caption: 'EditoDoc 2.0 Flagship Platform Preview' },
-                    { src: 'assets/projects/touchless-pad.jpg', caption: 'Integrated Browser Touchless Pad & Air Canvas (/touchless-pad)' }
+                    { src: 'assets/projects/editodoc-home.jpg', caption: 'EditoDoc 2.0 Live Production Landing & Tool Hub (editodoc.com)' },
+                    { src: 'assets/projects/touchless-pad.jpg', caption: 'Live Voice & Gesture Touchless PPT/PDF Pad (/touchless-pad)' },
+                    { src: 'assets/projects/editodoc-preview.jpg', caption: 'EditoDoc Brand Social Card' }
                 ],
                 links: [
                     { label: 'Visit Live App (editodoc.com)', url: 'https://editodoc.com', primary: true },
@@ -4856,7 +4865,9 @@
                     'End-to-End Admin & Client Portals: Complete Supabase PostgreSQL/SSR backend managing orders, hire requests, services, pricing tiers, and testimonials.'
                 ],
                 metrics: ['Next.js 16 + React 19', '3D Three.js Hero', 'Timing-Safe Razorpay Webhooks', 'Full Admin CMS'],
-                gallery: [],
+                gallery: [
+                    { src: 'assets/projects/mvpbuilds-preview.jpg', caption: 'MVP Builds Live 3D Interactive Portal (mvp-builds.vercel.app)' }
+                ],
                 links: [
                     { label: 'Visit Live Studio (mvp-builds.vercel.app)', url: 'https://mvp-builds.vercel.app', primary: true }
                 ]
