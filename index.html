@@ -2393,6 +2393,570 @@
             color: #111827;
             box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12), 0 0 20px rgba(16, 185, 129, 0.15);
         }
+
+        /* ========== PROJECT THUMBNAILS, BADGES & CASE STUDY ACTIONS ========== */
+        .badge-cloud {
+            background: rgba(14, 165, 233, 0.15);
+            color: #38BDF8;
+            border: 1px solid rgba(14, 165, 233, 0.3);
+        }
+        .badge-rag {
+            background: rgba(168, 85, 247, 0.15);
+            color: #C084FC;
+            border: 1px solid rgba(168, 85, 247, 0.3);
+        }
+        .badge-game {
+            background: rgba(249, 115, 22, 0.15);
+            color: #FB923C;
+            border: 1px solid rgba(249, 115, 22, 0.3);
+        }
+        .badge-creator {
+            background: rgba(239, 68, 68, 0.15);
+            color: #F87171;
+            border: 1px solid rgba(239, 68, 68, 0.3);
+        }
+        body.light-theme .badge-cloud {
+            color: #0284C7;
+            background: rgba(14, 165, 233, 0.12);
+            border-color: rgba(14, 165, 233, 0.25);
+        }
+        body.light-theme .badge-rag {
+            color: #7E22CE;
+            background: rgba(168, 85, 247, 0.12);
+            border-color: rgba(168, 85, 247, 0.25);
+        }
+        body.light-theme .badge-game {
+            color: #C2410C;
+            background: rgba(249, 115, 22, 0.12);
+            border-color: rgba(249, 115, 22, 0.25);
+        }
+        body.light-theme .badge-creator {
+            color: #DC2626;
+            background: rgba(239, 68, 68, 0.12);
+            border-color: rgba(239, 68, 68, 0.25);
+        }
+
+        .project-thumb {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            margin-bottom: 18px;
+            border: 1px solid var(--border-glass);
+            background: rgba(10, 15, 30, 0.7);
+            cursor: pointer;
+        }
+        .project-thumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+            display: block;
+        }
+        .project-thumb:hover img {
+            transform: scale(1.04);
+        }
+        .project-thumb-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, transparent 45%, rgba(10, 15, 30, 0.82) 100%);
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            padding: 10px 14px;
+            opacity: 0.92;
+            transition: opacity var(--transition-fast);
+        }
+        .project-thumb-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 10px;
+            border-radius: 50px;
+            background: rgba(17, 24, 39, 0.82);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            color: #F9FAFB;
+            font-size: 0.72rem;
+            font-weight: 600;
+            backdrop-filter: blur(8px);
+        }
+
+        .project-actions-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 18px;
+            padding-top: 16px;
+            border-top: 1px solid var(--border-glass);
+        }
+        .btn-case-study {
+            flex: 1;
+            min-width: 160px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 10px 16px;
+            border-radius: var(--radius-sm);
+            background: var(--accent-light);
+            border: 1px solid rgba(37, 99, 235, 0.35);
+            color: var(--accent-glow);
+            font-family: inherit;
+            font-size: 0.84rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all var(--transition-fast);
+        }
+        .btn-case-study:hover {
+            background: var(--gradient-accent);
+            border-color: transparent;
+            color: #FFFFFF;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(37, 99, 235, 0.35);
+        }
+        .btn-project-live {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            padding: 10px 16px;
+            border-radius: var(--radius-sm);
+            background: rgba(16, 185, 129, 0.12);
+            border: 1px solid rgba(16, 185, 129, 0.32);
+            color: var(--success);
+            font-size: 0.84rem;
+            font-weight: 600;
+            transition: all var(--transition-fast);
+        }
+        .btn-project-live:hover {
+            background: var(--success);
+            color: #FFFFFF;
+            transform: translateY(-2px);
+        }
+        body.light-theme .btn-case-study {
+            color: #1D4ED8;
+            background: rgba(37, 99, 235, 0.08);
+            border-color: rgba(37, 99, 235, 0.25);
+        }
+        body.light-theme .btn-case-study:hover {
+            color: #FFFFFF;
+        }
+
+        /* ========== CREATOR / GEN INFO SECTION ========== */
+        .creator-hero-card {
+            background: var(--gradient-card);
+            border: 1px solid var(--border-glass);
+            border-radius: var(--radius-xl);
+            padding: 36px;
+            backdrop-filter: blur(14px);
+            margin-bottom: 32px;
+            display: grid;
+            grid-template-columns: 1.35fr 1fr;
+            gap: 32px;
+            align-items: center;
+        }
+        .creator-channel-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 14px;
+            border-radius: 50px;
+            background: rgba(239, 68, 68, 0.14);
+            border: 1px solid rgba(239, 68, 68, 0.32);
+            color: #F87171;
+            font-size: 0.8rem;
+            font-weight: 700;
+            margin-bottom: 14px;
+        }
+        body.light-theme .creator-channel-tag {
+            color: #DC2626;
+            background: rgba(239, 68, 68, 0.1);
+        }
+        .creator-title {
+            font-size: clamp(1.5rem, 2.5vw, 2rem);
+            font-weight: 800;
+            margin-bottom: 10px;
+        }
+        .creator-desc {
+            color: var(--text-secondary);
+            line-height: 1.7;
+            font-size: 0.96rem;
+            margin-bottom: 20px;
+        }
+        .creator-workflow-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 22px;
+        }
+        .creator-metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 14px;
+        }
+        .creator-metric-box {
+            padding: 18px;
+            border-radius: var(--radius-md);
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border-glass);
+            text-align: center;
+        }
+        body.light-theme .creator-metric-box {
+            background: rgba(0, 0, 0, 0.025);
+        }
+        .creator-metric-val {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: var(--accent-glow);
+            margin-bottom: 4px;
+        }
+        .creator-metric-lbl {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+        .creator-videos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 22px;
+            margin-bottom: 28px;
+        }
+        .video-showcase-card {
+            background: var(--gradient-card);
+            border: 1px solid var(--border-glass);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            transition: all var(--transition-smooth);
+        }
+        .video-showcase-card:hover {
+            border-color: var(--accent);
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-glow);
+        }
+        .video-frame-wrap {
+            position: relative;
+            aspect-ratio: 16 / 9;
+            background: #060913;
+            cursor: pointer;
+            overflow: hidden;
+        }
+        .video-frame-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.4s ease;
+        }
+        .video-frame-wrap:hover img {
+            transform: scale(1.04);
+        }
+        .video-frame-wrap iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+        .video-play-btn {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 58px;
+            height: 58px;
+            border-radius: 50%;
+            background: rgba(239, 68, 68, 0.92);
+            color: #FFFFFF;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 8px 28px rgba(0, 0, 0, 0.45);
+            transition: transform 0.2s ease, background 0.2s ease;
+        }
+        .video-frame-wrap:hover .video-play-btn {
+            transform: translate(-50%, -50%) scale(1.1);
+            background: #DC2626;
+        }
+        .video-card-body {
+            padding: 16px 18px;
+        }
+        .video-card-title {
+            font-size: 0.95rem;
+            font-weight: 700;
+            margin-bottom: 6px;
+            line-height: 1.4;
+        }
+        .video-card-sub {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+        .creator-thumb-strip {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 14px;
+        }
+        .creator-thumb-item {
+            position: relative;
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            border: 1px solid var(--border-glass);
+            aspect-ratio: 16 / 9;
+            cursor: pointer;
+        }
+        .creator-thumb-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.35s ease;
+        }
+        .creator-thumb-item:hover img {
+            transform: scale(1.05);
+        }
+        .creator-thumb-cap {
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            padding: 8px 12px;
+            background: linear-gradient(transparent, rgba(10, 15, 30, 0.9));
+            color: #F9FAFB;
+            font-size: 0.76rem;
+            font-weight: 600;
+        }
+
+        /* ========== CASE STUDY & LIGHTBOX MODALS ========== */
+        .case-modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(6, 10, 22, 0.82);
+            backdrop-filter: blur(12px);
+            z-index: 2500;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.25s ease, visibility 0.25s ease;
+        }
+        .case-modal-backdrop.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        .case-modal {
+            width: 100%;
+            max-width: 820px;
+            max-height: 90vh;
+            overflow-y: auto;
+            background: rgba(17, 24, 39, 0.98);
+            border: 1px solid var(--border-glass-hover);
+            border-radius: var(--radius-xl);
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.65), 0 0 60px rgba(37, 99, 235, 0.22);
+            transform: translateY(16px) scale(0.98);
+            transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+            position: relative;
+        }
+        .case-modal-backdrop.active .case-modal {
+            transform: translateY(0) scale(1);
+        }
+        body.light-theme .case-modal {
+            background: #FFFFFF;
+            border-color: rgba(0, 0, 0, 0.12);
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.2);
+        }
+        .case-modal-header {
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 16px;
+            padding: 24px 28px 18px;
+            background: inherit;
+            border-bottom: 1px solid var(--border-glass);
+        }
+        .case-modal-title {
+            font-size: 1.35rem;
+            font-weight: 800;
+            margin-bottom: 4px;
+        }
+        .case-modal-subtitle {
+            font-size: 0.88rem;
+            color: var(--accent-glow);
+            font-weight: 600;
+        }
+        .case-modal-close {
+            width: 36px;
+            height: 36px;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--border-glass);
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--text-secondary);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+            transition: all var(--transition-fast);
+        }
+        .case-modal-close:hover {
+            border-color: var(--danger);
+            color: var(--danger);
+            background: rgba(239, 68, 68, 0.12);
+        }
+        body.light-theme .case-modal-close {
+            background: rgba(0, 0, 0, 0.05);
+        }
+        .case-modal-body {
+            padding: 24px 28px 30px;
+            display: flex;
+            flex-direction: column;
+            gap: 22px;
+        }
+        .case-block {
+            padding: 18px 20px;
+            border-radius: var(--radius-md);
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border-glass);
+        }
+        body.light-theme .case-block {
+            background: #F9FAFB;
+        }
+        .case-block-problem {
+            border-left: 3px solid var(--warning);
+        }
+        .case-block-solution {
+            border-left: 3px solid var(--accent);
+        }
+        .case-block-impact {
+            border-left: 3px solid var(--success);
+        }
+        .case-block-label {
+            font-size: 0.76rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 700;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .case-block p, .case-block li {
+            font-size: 0.92rem;
+            color: var(--text-secondary);
+            line-height: 1.65;
+        }
+        .case-block ul {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            margin-top: 6px;
+        }
+        .case-block li {
+            padding-left: 18px;
+            position: relative;
+        }
+        .case-block li::before {
+            content: '▸';
+            position: absolute;
+            left: 0;
+            color: var(--accent-glow);
+        }
+        .case-metrics-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .case-metric-pill {
+            padding: 8px 14px;
+            border-radius: var(--radius-sm);
+            background: rgba(16, 185, 129, 0.12);
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            color: var(--success);
+            font-size: 0.82rem;
+            font-weight: 700;
+        }
+        .case-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 12px;
+        }
+        .case-gallery-item {
+            border-radius: var(--radius-sm);
+            overflow: hidden;
+            border: 1px solid var(--border-glass);
+            background: #060913;
+            cursor: zoom-in;
+        }
+        .case-gallery-item img {
+            width: 100%;
+            aspect-ratio: 16 / 10;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.3s ease;
+        }
+        .case-gallery-item:hover img {
+            transform: scale(1.03);
+        }
+        .case-gallery-caption {
+            padding: 7px 10px;
+            font-size: 0.76rem;
+            color: var(--text-muted);
+            background: rgba(17, 24, 39, 0.9);
+        }
+        body.light-theme .case-gallery-caption {
+            background: #F3F4F6;
+        }
+        .case-modal-footer {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            padding-top: 6px;
+        }
+
+        /* Lightbox */
+        .lightbox-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.92);
+            z-index: 3500;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.2s ease, visibility 0.2s ease;
+        }
+        .lightbox-backdrop.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        .lightbox-backdrop img {
+            max-width: 92vw;
+            max-height: 82vh;
+            border-radius: var(--radius-md);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.7);
+            object-fit: contain;
+        }
+        .lightbox-caption {
+            margin-top: 12px;
+            color: #E5E7EB;
+            font-size: 0.9rem;
+            text-align: center;
+        }
+
+        @media (max-width: 900px) {
+            .creator-hero-card {
+                grid-template-columns: 1fr;
+            }
+        }
     </style>
 </head>
 <body>
@@ -2407,6 +2971,7 @@
                 <li><a href="#about">About</a></li>
                 <li><a href="#experience">Experience</a></li>
                 <li><a href="#projects">Projects</a></li>
+                <li><a href="#creator">GEN INFO</a></li>
                 <li><a href="#publications">Publications</a></li>
                 <li><a href="#skills">Skills</a></li>
                 <li><a href="#education">Education</a></li>
@@ -2437,6 +3002,7 @@
             <li><a href="#about" class="mobile-link">About</a></li>
             <li><a href="#experience" class="mobile-link">Experience</a></li>
             <li><a href="#projects" class="mobile-link">Projects</a></li>
+            <li><a href="#creator" class="mobile-link">GEN INFO</a></li>
             <li><a href="#publications" class="mobile-link">Publications</a></li>
             <li><a href="#skills" class="mobile-link">Skills</a></li>
             <li><a href="#education" class="mobile-link">Education</a></li>
@@ -2466,7 +3032,7 @@
             <div class="hero-content">
                 <div class="hero-badge">
                     <span class="pulse-dot"></span>
-                    Open to Opportunities
+                    Building EditoDoc &amp; Freelance AI/Full-Stack · Open to Opportunities
                 </div>
                 <h1 class="hero-name">
                     <span class="gradient-text">Aarush Wali</span>
@@ -2546,20 +3112,20 @@
                 <div class="about-right">
                 <div class="about-text reveal">
                     <p>
-                        I'm a final-year B.Tech student in Computer Science (AI/ML) at MIET Jammu, graduating in 2026 with a CGPA of <strong>8.8/10</strong>. I design and ship technology solutions end-to-end — from React/Next.js frontends and Node.js backends to Python ML pipelines, GCP cloud infrastructure, and MLOps automation.
+                        I'm a <strong>2026 B.Tech Graduate</strong> in Computer Science Engineering (AI/ML) from MIET Jammu with a CGPA of <strong>8.87/10</strong>. I design and ship technology solutions end-to-end — from React/Next.js frontends and Node.js backends to Python ML pipelines, GCP cloud infrastructure, and MLOps automation.
                     </p>
                     <p>
-                        I've contributed to a <strong>patented AI system</strong> (People.ai), published <strong>two peer-reviewed research papers</strong> (IEEE & Taylor & Francis), and built a live AI-powered product (EditoDoc) used by real users.
+                        Since completing my Bangalore internship in July 2026, I've focused full-time on scaling my live AI ecosystem (<strong>EditoDoc</strong>) and delivering custom freelance products (<strong>MVP Builds</strong>) — alongside open-source MLOps tooling, a <strong>patented AI system</strong> (People.ai), <strong>two peer-reviewed research papers</strong> (IEEE &amp; Taylor &amp; Francis), and my documentary channel <strong>GEN INFO</strong>.
                     </p>
                     <p>
-                        I'm at my best when I'm working across the full stack — owning a problem from architecture to deployment, and making things that actually work in production.
+                        I'm at my best when working across the full stack — owning a problem from architecture and modeling to security hardening and production deployment.
                     </p>
                 </div>
                 <div class="about-stats">
                     <div class="stat-card reveal reveal-delay-1">
                         <span class="stat-emoji">🏢</span>
-                        <div class="stat-value">2</div>
-                        <div class="stat-label">Internships</div>
+                        <div class="stat-value">3</div>
+                        <div class="stat-label">Roles &amp; Founding</div>
                     </div>
                     <div class="stat-card reveal reveal-delay-2">
                         <span class="stat-emoji">📄</span>
@@ -2568,17 +3134,17 @@
                     </div>
                     <div class="stat-card reveal reveal-delay-3">
                         <span class="stat-emoji">🚀</span>
-                        <div class="stat-value">Live</div>
-                        <div class="stat-label">AI Product</div>
+                        <div class="stat-value">10+</div>
+                        <div class="stat-label">Shipped Systems</div>
                     </div>
                     <div class="stat-card reveal reveal-delay-4">
                         <span class="stat-emoji">☁️</span>
                         <div class="stat-value">GCP</div>
-                        <div class="stat-label">+ AWS</div>
+                        <div class="stat-label">+ AWS &amp; MLOps</div>
                     </div>
                     <div class="stat-card reveal reveal-delay-5">
                         <span class="stat-emoji">🎓</span>
-                        <div class="stat-value">8.8</div>
+                        <div class="stat-value">8.87</div>
                         <div class="stat-label">CGPA / 10</div>
                     </div>
                 </div>
@@ -2595,7 +3161,40 @@
                 <div class="section-line"></div>
             </div>
             <div class="experience-timeline">
-                <!-- Job 1 -->
+                <!-- Role 1: EditoDoc & Freelance Engineering -->
+                <div class="exp-card reveal">
+                    <div class="exp-header">
+                        <div>
+                            <div class="exp-role">Founder, Product Architect &amp; Freelance Engineer</div>
+                            <div class="exp-company">EditoDoc &amp; MVP Builds</div>
+                        </div>
+                        <div class="exp-meta">
+                            <span class="exp-duration">
+                                <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                                Jul 2026 – Present
+                            </span>
+                            <span class="exp-type">Independent · Remote</span>
+                        </div>
+                    </div>
+                    <div class="exp-tags">
+                        <span class="tag">React 19</span>
+                        <span class="tag">Next.js 16</span>
+                        <span class="tag">WebAssembly</span>
+                        <span class="tag">MediaPipe ML</span>
+                        <span class="tag">Python / FastAPI</span>
+                        <span class="tag">PyMuPDF</span>
+                        <span class="tag">Supabase RLS</span>
+                        <span class="tag">Razorpay API</span>
+                        <span class="tag">Vercel Edge</span>
+                    </div>
+                    <ul class="exp-bullets">
+                        <li>Scaled <strong>EditoDoc (editodoc.com)</strong> into a <strong>200+ route</strong> privacy-first ecosystem combining WASM/MODNet document processing, <strong>3,110+ official CBT/PYQ questions</strong>, 41 interactive GIS maps, and a browser-native MediaPipe Touchless Pad</li>
+                        <li>Hardened database &amp; payment infrastructure with strict <strong>Supabase Row Level Security (RLS)</strong>, Razorpay HMAC-SHA256 serverless signature validation, stealth admin routing, and automated SEO pre-rendering</li>
+                        <li>Delivered freelance full-stack web apps, AI prototypes, and custom SaaS platforms through <strong>MVP Builds</strong> (Next.js 16, Three.js, Supabase &amp; Razorpay) for clients and startups</li>
+                    </ul>
+                </div>
+
+                <!-- Job 2 -->
                 <div class="exp-card reveal">
                     <div class="exp-header">
                         <div>
@@ -2678,66 +3277,213 @@
             </div>
             <!-- Project Filter Controls -->
             <div class="project-filters reveal">
-                <button class="filter-btn active" data-filter="all">All <span class="filter-count">5</span></button>
-                <button class="filter-btn" data-filter="ai">Edge AI & Vision <span class="filter-count">2</span></button>
-                <button class="filter-btn" data-filter="fullstack">Full-Stack & Web <span class="filter-count">1</span></button>
-                <button class="filter-btn" data-filter="research">Research & Patented <span class="filter-count">2</span></button>
+                <button class="filter-btn active" data-filter="all">All <span class="filter-count">10</span></button>
+                <button class="filter-btn" data-filter="fullstack">Full-Stack &amp; Cloud <span class="filter-count">3</span></button>
+                <button class="filter-btn" data-filter="ai">AI, Vision &amp; RAG <span class="filter-count">4</span></button>
+                <button class="filter-btn" data-filter="research">Research &amp; ML Systems <span class="filter-count">3</span></button>
             </div>
             <div class="projects-grid">
-                <!-- Project 1: EditoDoc -->
+                <!-- Project 1: EditoDoc 2.0 -->
                 <div class="project-card featured reveal reveal-delay-1" data-category="fullstack">
-                    <span class="featured-label">⭐ Featured Project</span>
+                    <span class="featured-label">⭐ Flagship Live Product</span>
+                    <div class="project-thumb" onclick="openCaseStudy('editodoc')">
+                        <img src="assets/projects/editodoc-preview.jpg" alt="EditoDoc 2.0 Privacy-First AI Document &amp; Exam Ecosystem" loading="lazy">
+                        <div class="project-thumb-overlay">
+                            <span class="project-thumb-pill">200+ Routes · 3,110+ PYQs · 41 GIS Maps</span>
+                            <span class="project-thumb-pill">Click for Case Study</span>
+                        </div>
+                    </div>
                     <div class="project-top">
                         <div class="project-icon">📄</div>
                         <div class="project-links">
-                            <a href="https://editodoc.com" class="project-link" target="_blank" rel="noopener" aria-label="Live Demo">
+                            <a href="https://editodoc.com" class="project-link" target="_blank" rel="noopener" aria-label="Live Product" title="Open EditoDoc Live">
                                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-                            </a>
-                            <a href="https://github.com/AARUSH-WALI" class="project-link" target="_blank" rel="noopener" aria-label="GitHub">
-                                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
                             </a>
                         </div>
                     </div>
-                    <h3 class="project-title">EditoDoc — Privacy-First AI Document & Photo Processor</h3>
+                    <h3 class="project-title">EditoDoc 2.0 — Privacy-First AI Document &amp; Exam Ecosystem</h3>
                     <div class="project-badges">
                         <span class="badge badge-live">🟢 Live in Production</span>
-                        <span class="badge badge-year">2025</span>
+                        <span class="badge badge-year">2025 – Present</span>
                     </div>
                     <p class="project-desc">
-                        A 100% client-side, zero-backend AI application — neural network inference, PDF processing, and image manipulation run entirely in-browser. No server, no data ever leaves your device.
+                        Zero-egress in-browser AI document suite (WASM + MODNet), forensic PyMuPDF redaction backend, 3,110+ official CBT/PYQ tests, 41 interactive GIS maps, Touchless Pad, and Razorpay monetization across 200+ pre-rendered routes.
                     </p>
                     <div class="project-tags">
-                        <span class="tag">React</span>
-                        <span class="tag">Vite</span>
-                        <span class="tag">TypeScript</span>
-                        <span class="tag">Hugging Face</span>
+                        <span class="tag">React 19</span>
                         <span class="tag">WebAssembly</span>
-                        <span class="tag">Canvas</span>
-                        <span class="tag">pdf-lib</span>
-                        <span class="tag">Vercel</span>
+                        <span class="tag">MODNet ONNX</span>
+                        <span class="tag">MediaPipe</span>
+                        <span class="tag">PyMuPDF / FastAPI</span>
+                        <span class="tag">Supabase RLS</span>
+                        <span class="tag">Razorpay HMAC</span>
+                        <span class="tag">d3-geo</span>
                     </div>
                     <div class="project-details">
                         <div class="project-details-title">Key Highlights</div>
                         <ul>
-                            <li>Integrated <strong>Hugging Face Transformers.js</strong> to run a 13 MB neural network (MODNet) directly in-browser for <strong>instant AI background removal</strong></li>
-                            <li>Built a <strong>canvas-based PDF engine</strong> hitting exact KB/pixel constraints for UPSC, SSC, NEET, and JEE exam portals</li>
-                            <li>Implemented <strong>iterative compression algorithm</strong> and batch processing of 50+ high-resolution images</li>
-                            <li>Guarantees <strong>full data privacy</strong> — eliminates all server compute and storage costs</li>
+                            <li><strong>Zero-Egress Client Engine:</strong> In-browser MODNet background removal, binary-search KB compression, and 62 official exam &amp; US DS-160 visa presets</li>
+                            <li><strong>Forensic PDF Backend:</strong> FastAPI + PyMuPDF content-stream redaction with NumPy 5px-ring mode-color matching &amp; 3-tier font resolution</li>
+                            <li><strong>Exam &amp; GIS Hub:</strong> 3,110+ official PYQs with timed CBT scoring, 41 India &amp; WorldInfo GIS maps, and Touchless AirCanvas</li>
+                            <li><strong>Hardened Production:</strong> Supabase RLS policies, HMAC-SHA256 Razorpay verification, and 200+ pre-rendered SEO routes</li>
                         </ul>
                     </div>
-                    <a href="https://editodoc.com" class="project-cta" target="_blank" rel="noopener">
-                        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
-                        Try EditoDoc Live — editodoc.com
-                        <svg class="cta-arrow" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-                    </a>
+                    <div class="project-actions-row">
+                        <button class="btn-case-study" onclick="openCaseStudy('editodoc')">
+                            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+                            What It Solves · Case Study
+                        </button>
+                        <a href="https://editodoc.com" class="btn-project-live" target="_blank" rel="noopener">
+                            Visit editodoc.com ↗
+                        </a>
+                    </div>
                     <div class="project-live-indicator">
                         <span class="live-dot"></span>
-                        Used by real users · Zero server costs · 100% private
+                        Live production · ₹0 file egress · 200+ routes
                     </div>
                 </div>
 
-                <!-- Project 2: WildGuard AI -->
+                <!-- Project 2: MLOps-in-a-Box -->
+                <div class="project-card reveal reveal-delay-2" data-category="fullstack">
+                    <div class="project-top">
+                        <div class="project-icon">📦</div>
+                        <div class="project-links">
+                            <a href="https://github.com/AARUSH-WALI/mlops-in-a-box" class="project-link" target="_blank" rel="noopener" aria-label="GitHub Repository" title="View on GitHub">
+                                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+                            </a>
+                        </div>
+                    </div>
+                    <h3 class="project-title">MLOps-in-a-Box — One-Command GCP Vertex AI Platform</h3>
+                    <div class="project-badges">
+                        <span class="badge badge-cloud">☁️ Open-Source Infra</span>
+                        <span class="badge badge-year">2026</span>
+                    </div>
+                    <p class="project-desc">
+                        Modular Terraform + Typer CLI (`mlbox deploy`) provisioning VPC, keyless WIF CI/CD, monitored Vertex AI endpoints, statistical drift detection, and automated idle shutdown in under 30 minutes.
+                    </p>
+                    <div class="project-tags">
+                        <span class="tag">Terraform</span>
+                        <span class="tag">GCP Vertex AI</span>
+                        <span class="tag">Python (Typer)</span>
+                        <span class="tag">FastAPI</span>
+                        <span class="tag">Workload Identity</span>
+                        <span class="tag">GitHub Actions</span>
+                        <span class="tag">Checkov IaC</span>
+                    </div>
+                    <div class="project-details">
+                        <div class="project-details-title">Key Highlights</div>
+                        <ul>
+                            <li><strong>8 Reusable Terraform Modules:</strong> Bootstrap, private VPC, least-privilege IAM, Artifact Registry, GCS, Vertex Endpoint, monitoring &amp; budgets</li>
+                            <li><strong>Keyless OIDC Security:</strong> Zero long-lived service account keys via Workload Identity Federation + Checkov CI scanning</li>
+                            <li><strong>Proactive Cost Guardrails:</strong> Auto-undeploys idle endpoints after 2h of zero traffic with 50/80/100% budget alerts</li>
+                        </ul>
+                    </div>
+                    <div class="project-actions-row">
+                        <button class="btn-case-study" onclick="openCaseStudy('mlops')">
+                            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                            What It Solves · Case Study
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Project 3: MVP Builds -->
+                <div class="project-card reveal reveal-delay-3" data-category="fullstack">
+                    <div class="project-top">
+                        <div class="project-icon">⚡</div>
+                        <div class="project-links">
+                            <a href="https://mvp-builds.vercel.app" class="project-link" target="_blank" rel="noopener" aria-label="Live Studio" title="Open MVP Builds Live">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                            </a>
+                        </div>
+                    </div>
+                    <h3 class="project-title">MVP Builds — Freelance Studio &amp; Software Marketplace</h3>
+                    <div class="project-badges">
+                        <span class="badge badge-live">🟢 Live Platform</span>
+                        <span class="badge badge-year">2026</span>
+                    </div>
+                    <p class="project-desc">
+                        Full-stack Next.js 16 + Three.js SaaS marketplace and freelance client portal featuring interactive 3D visuals, automated Razorpay checkout/webhooks, Supabase auth/RLS, and admin CMS.
+                    </p>
+                    <div class="project-tags">
+                        <span class="tag">Next.js 16</span>
+                        <span class="tag">React 19</span>
+                        <span class="tag">TypeScript</span>
+                        <span class="tag">Three.js (R3F)</span>
+                        <span class="tag">GSAP</span>
+                        <span class="tag">Supabase</span>
+                        <span class="tag">Razorpay Webhooks</span>
+                    </div>
+                    <div class="project-details">
+                        <div class="project-details-title">Key Highlights</div>
+                        <ul>
+                            <li>Interactive <strong>3D React-Three-Fiber hero</strong> with GSAP &amp; Lenis smooth motion</li>
+                            <li>Timing-safe <strong>Razorpay webhook verification</strong>, coupon engine, and protected digital order downloads</li>
+                            <li>Full <strong>Admin CMS</strong> managing projects, client hire requests, services, coupons, and testimonials</li>
+                        </ul>
+                    </div>
+                    <div class="project-actions-row">
+                        <button class="btn-case-study" onclick="openCaseStudy('mvpbuilds')">
+                            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                            What It Solves · Case Study
+                        </button>
+                        <a href="https://mvp-builds.vercel.app" class="btn-project-live" target="_blank" rel="noopener">
+                            Visit Studio ↗
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Project 4: DocuMind AI (RAG) -->
+                <div class="project-card reveal reveal-delay-1" data-category="ai">
+                    <div class="project-top">
+                        <div class="project-icon">📚</div>
+                        <div class="project-links">
+                            <a href="https://github.com/AARUSH-WALI/RAG_Based_Doc_Analysis" class="project-link" target="_blank" rel="noopener" aria-label="GitHub Repository" title="View on GitHub">
+                                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+                            </a>
+                        </div>
+                    </div>
+                    <h3 class="project-title">DocuMind AI — Offline Multi-Agent Hybrid RAG</h3>
+                    <div class="project-badges">
+                        <span class="badge badge-rag">🧠 Multi-Agent RAG</span>
+                        <span class="badge badge-year">2026</span>
+                    </div>
+                    <p class="project-desc">
+                        Privacy-first document Q&amp;A system fusing dense FAISS embeddings and sparse BM25 via Reciprocal Rank Fusion, orchestrated by 4 specialized agents with page-level citations &amp; offline Ollama support.
+                    </p>
+                    <div class="project-tags">
+                        <span class="tag">Python</span>
+                        <span class="tag">FAISS</span>
+                        <span class="tag">BM25 Okapi</span>
+                        <span class="tag">MiniLM-L6-v2</span>
+                        <span class="tag">PyMuPDF</span>
+                        <span class="tag">Ollama (Offline)</span>
+                        <span class="tag">Streamlit</span>
+                    </div>
+                    <div class="project-details">
+                        <div class="project-details-title">Key Highlights</div>
+                        <ul>
+                            <li><strong>4-Agent Orchestrator:</strong> Intent, Query Expansion, Passage Inspector &amp; Synthesis agents with KaTeX math sanitization</li>
+                            <li><strong>Hybrid Search + RRF:</strong> Combines semantic vector recall with exact keyword/acronym matching and multi-document isolation</li>
+                            <li><strong>Table Pre-Computation &amp; Citations:</strong> Exact page-level provenance, confidence bars, and Markdown/PDF chat export</li>
+                        </ul>
+                    </div>
+                    <div class="project-actions-row">
+                        <button class="btn-case-study" onclick="openCaseStudy('documind')">
+                            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                            What It Solves · Case Study
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Project 5: WildGuard AI -->
                 <div class="project-card reveal reveal-delay-2" data-category="ai">
+                    <div class="project-thumb" onclick="openCaseStudy('wildguard')">
+                        <img src="assets/projects/wildguard-detection.jpg" alt="WildGuard AI YOLOv8 Validation Bounding Boxes" loading="lazy">
+                        <div class="project-thumb-overlay">
+                            <span class="project-thumb-pill">75.1% mAP₅₀ · 5,355 Images</span>
+                            <span class="project-thumb-pill">View Metrics &amp; Curves</span>
+                        </div>
+                    </div>
                     <div class="project-top">
                         <div class="project-icon">🌾</div>
                         <div class="project-links">
@@ -2748,50 +3494,64 @@
                     </div>
                     <h3 class="project-title">WildGuard AI — Wildlife Intrusion Alert System</h3>
                     <div class="project-badges">
-                        <span class="badge badge-vision">🌾 Edge AI & Vision</span>
+                        <span class="badge badge-vision">🌾 Edge AI &amp; Vision</span>
                         <span class="badge badge-year">2025</span>
                     </div>
                     <p class="project-desc">
-                        Autonomous edge computer vision framework protecting agricultural perimeters from primate crop-raiding and wildlife hazards using a dual-model YOLOv8 ensemble.
+                        Autonomous edge computer vision framework protecting agricultural perimeters from primate crop-raiding and wildlife hazards using a dual-model YOLOv8 ensemble &amp; intrusion census.
                     </p>
                     <div class="project-tags">
                         <span class="tag">YOLOv8</span>
                         <span class="tag">PyTorch</span>
-                        <span class="tag">Computer Vision</span>
+                        <span class="tag">OpenCV</span>
                         <span class="tag">Roboflow</span>
                         <span class="tag">Flask</span>
                         <span class="tag">Socket.IO</span>
                         <span class="tag">Edge AI</span>
-                        <span class="tag">Python</span>
                     </div>
                     <div class="project-details">
                         <div class="project-details-title">Key Highlights</div>
                         <ul>
-                            <li>Solved the <strong>MS-COCO primate gap</strong> by fine-tuning YOLOv8 on <strong>5,355 Roboflow images</strong> with human & foliage counter-examples (<strong>75.1% mAP₅₀</strong>)</li>
-                            <li>Engineered a <strong>hierarchical dual-model ensemble</strong> with active counter-class suppression shielding workers and livestock</li>
-                            <li>Implemented <strong>dynamic troop-context relabeling</strong> to eliminate back-facing monkey misclassification as critical bear alerts</li>
-                            <li>Built a <strong>temporal persistence engine (≥ 2.0s)</strong> with real-time Flask & Socket.IO telemetry, eliminating single-frame false alarms</li>
+                            <li>Solved the <strong>MS-COCO primate gap</strong> by fine-tuning YOLOv8 on <strong>5,355 Roboflow images</strong> with worker &amp; foliage hard negatives (<strong>75.1% mAP₅₀</strong>)</li>
+                            <li>Engineered <strong>hierarchical counter-class suppression</strong> &amp; dynamic troop-context relabeling</li>
+                            <li>Built a <strong>temporal persistence engine (≥ 2.0s)</strong> &amp; polygon geo-fencing with real-time Socket.IO telemetry</li>
                         </ul>
+                    </div>
+                    <div class="project-actions-row">
+                        <button class="btn-case-study" onclick="openCaseStudy('wildguard')">
+                            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                            What It Solves · Case Study
+                        </button>
                     </div>
                 </div>
 
-                <!-- Project 3: A2-SCI (TouchlessMouse) -->
+                <!-- Project 6: A2-SCI (Touchless AirMouse + EditoDoc Touchless Pad) -->
                 <div class="project-card reveal reveal-delay-3" data-category="ai">
+                    <div class="project-thumb" onclick="openCaseStudy('airmouse')">
+                        <img src="assets/projects/touchless-pad.jpg" alt="A2-SCI Touchless AirMouse &amp; EditoDoc Touchless Pad" loading="lazy">
+                        <div class="project-thumb-overlay">
+                            <span class="project-thumb-pill">98.4% Accuracy · 38ms Latency</span>
+                            <span class="project-thumb-pill">Live inside EditoDoc</span>
+                        </div>
+                    </div>
                     <div class="project-top">
                         <div class="project-icon">🖐️</div>
                         <div class="project-links">
+                            <a href="https://editodoc.com/touchless-pad" class="project-link" target="_blank" rel="noopener" aria-label="Try Live in EditoDoc" title="Try Touchless Pad on EditoDoc">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                            </a>
                             <a href="https://github.com/AARUSH-WALI/TouchlessMouse" class="project-link" target="_blank" rel="noopener" aria-label="GitHub Repository">
                                 <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
                             </a>
                         </div>
                     </div>
-                    <h3 class="project-title">A2-SCI — Spatial Computing & Air Mouse Interface</h3>
+                    <h3 class="project-title">A2-SCI — Touchless Spatial Computing &amp; Air Mouse</h3>
                     <div class="project-badges">
-                        <span class="badge badge-hci">🖐️ Spatial HCI / Assistive</span>
-                        <span class="badge badge-year">2025</span>
+                        <span class="badge badge-hci">🖐️ Spatial HCI / Live in EditoDoc</span>
+                        <span class="badge badge-year">2025 – 2026</span>
                     </div>
                     <p class="project-desc">
-                        Vision-guided spatial computing framework eliminating physical mouse contact for sterile surgical PACS CT/MRI viewing and motor-impaired tremor accessibility via standard webcams.
+                        Vision-guided spatial computing &amp; tremor-filtered AirMouse framework eliminating physical contact for sterile surgical PACS viewing, assistive access, and hands-free browser whiteboarding on EditoDoc.
                     </p>
                     <div class="project-tags">
                         <span class="tag">MediaPipe</span>
@@ -2800,22 +3560,132 @@
                         <span class="tag">One-Euro Filter</span>
                         <span class="tag">WebAssembly</span>
                         <span class="tag">OpenCV</span>
-                        <span class="tag">HCI</span>
                         <span class="tag">Python</span>
                     </div>
                     <div class="project-details">
                         <div class="project-details-title">Key Highlights</div>
                         <ul>
-                            <li>Engineered a <strong>4-stage ML ensemble pipeline</strong>: 21 3D hand skeletal landmarks + Bi-LSTM kinematics achieving <strong>98.4% gesture accuracy</strong></li>
-                            <li>Designed a <strong>neuromuscular tremor discriminator</strong> with adaptive <strong>One-Euro filtering</strong> achieving <strong>&lt; 1.2 px cursor stillness at rest</strong></li>
-                            <li>Built multi-domain workstations including a <strong>Sterile Surgical PACS CT/MRI viewer</strong> with real-time edge contour & Hounsfield Unit density inference</li>
-                            <li>Operates at ultra-low <strong>38 ms end-to-end optical latency</strong> with 100% edge privacy, zero telemetry, and native OS daemon integration</li>
+                            <li><strong>4-Stage ML Ensemble:</strong> 21 3D skeletal landmarks + Bi-LSTM kinematics achieving <strong>98.4% gesture accuracy</strong> at <strong>38 ms latency</strong></li>
+                            <li><strong>Neuromuscular Tremor Filter:</strong> Adaptive One-Euro filter yielding <strong>&lt; 1.2 px cursor stillness at rest</strong></li>
+                            <li><strong>Deployed Live:</strong> Integrated as EditoDoc's browser-native <strong>Touchless Pad &amp; Air Canvas</strong> (`/touchless-pad`) with shape auto-correction</li>
                         </ul>
+                    </div>
+                    <div class="project-actions-row">
+                        <button class="btn-case-study" onclick="openCaseStudy('airmouse')">
+                            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                            What It Solves · Case Study
+                        </button>
+                        <a href="https://editodoc.com/touchless-pad" class="btn-project-live" target="_blank" rel="noopener">
+                            Try Touchless Pad ↗
+                        </a>
                     </div>
                 </div>
 
-                <!-- Project 4: People.ai -->
-                <div class="project-card reveal reveal-delay-1" data-category="research">
+                <!-- Project 7: BodyRunner (MLGame) -->
+                <div class="project-card reveal reveal-delay-1" data-category="ai">
+                    <div class="project-thumb" onclick="openCaseStudy('bodyrunner')">
+                        <img src="assets/projects/bodyrunner-hero.webp" alt="BodyRunner On-Device Camera Endless Runner" loading="lazy">
+                        <div class="project-thumb-overlay">
+                            <span class="project-thumb-pill">On-Device Pose ML Game</span>
+                            <span class="project-thumb-pill">4 Progressive Worlds</span>
+                        </div>
+                    </div>
+                    <div class="project-top">
+                        <div class="project-icon">🏃</div>
+                        <div class="project-links">
+                            <a href="https://bodyrunner.vercel.app" class="project-link" target="_blank" rel="noopener" aria-label="Play BodyRunner Live" title="Play BodyRunner">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                            </a>
+                        </div>
+                    </div>
+                    <h3 class="project-title">BodyRunner — On-Device Camera Pose Endless Runner</h3>
+                    <div class="project-badges">
+                        <span class="badge badge-game">🎮 Live CV Game</span>
+                        <span class="badge badge-year">2026</span>
+                    </div>
+                    <p class="project-desc">
+                        100% browser-based, zero-upload full-body endless runner powered by self-hosted MediaPipe Pose Landmarker — jump, squat, and lean across 4 Kinetic Loom sky-bridge worlds with synthesized Web Audio.
+                    </p>
+                    <div class="project-tags">
+                        <span class="tag">TypeScript</span>
+                        <span class="tag">React</span>
+                        <span class="tag">MediaPipe Pose</span>
+                        <span class="tag">Canvas 2D</span>
+                        <span class="tag">One-Euro Smoothing</span>
+                        <span class="tag">Web Audio API</span>
+                        <span class="tag">Supabase</span>
+                    </div>
+                    <div class="project-details">
+                        <div class="project-details-title">Key Highlights</div>
+                        <ul>
+                            <li><strong>1:1 Body-Motion Mirroring:</strong> Self-hosted WASM pose tracking detects real-time jumps, squats &amp; lateral leans at 60 FPS</li>
+                            <li><strong>Zero Uploads &amp; Strict Privacy:</strong> Strict `connect-src 'self'` CSP, zero external video transmission, auto-stops camera on pause</li>
+                            <li><strong>4 Worlds + Coach Demo:</strong> Dawn Silkway, Amber Canopy, Prism Abyss, Solar Loom + global Supabase leaderboard</li>
+                        </ul>
+                    </div>
+                    <div class="project-actions-row">
+                        <button class="btn-case-study" onclick="openCaseStudy('bodyrunner')">
+                            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                            What It Solves · Case Study
+                        </button>
+                        <a href="https://bodyrunner.vercel.app" class="btn-project-live" target="_blank" rel="noopener">
+                            Play Live Game ↗
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Project 8: InterviewAI -->
+                <div class="project-card reveal reveal-delay-2" data-category="research">
+                    <div class="project-top">
+                        <div class="project-icon">🎙️</div>
+                        <div class="project-links">
+                            <a href="https://github.com/AARUSH-WALI/InterviewAI" class="project-link" target="_blank" rel="noopener" aria-label="GitHub Repository" title="View InterviewAI on GitHub">
+                                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+                            </a>
+                        </div>
+                    </div>
+                    <h3 class="project-title">InterviewAI — Multi-Modal Mock Interview Platform</h3>
+                    <div class="project-badges">
+                        <span class="badge badge-research">🎯 Multi-Modal AI</span>
+                        <span class="badge badge-year">2026</span>
+                    </div>
+                    <p class="project-desc">
+                        Local-first AI interview coach combining resume PII-redacted question generation, vocal pitch/jitter acoustics, on-device MediaPipe gaze/emotion tracking, and semantic STAR answer evaluation.
+                    </p>
+                    <div class="project-tags">
+                        <span class="tag">FastAPI</span>
+                        <span class="tag">Next.js 16</span>
+                        <span class="tag">faster-whisper</span>
+                        <span class="tag">Parselmouth</span>
+                        <span class="tag">MediaPipe WASM</span>
+                        <span class="tag">MiniLM-L6-v2</span>
+                        <span class="tag">Docker</span>
+                    </div>
+                    <div class="project-details">
+                        <div class="project-details-title">Key Highlights</div>
+                        <ul>
+                            <li><strong>3 Simultaneous Checkpoints:</strong> Vocal acoustics (jitter/shimmer/HNR), on-device gaze composure, and linguistic STAR fluency</li>
+                            <li><strong>Dual Readiness Reports:</strong> Fuses vocal, facial &amp; semantic coverage into 2×2 coaching quadrants + radar charts</li>
+                            <li><strong>Verified Architecture:</strong> PII redaction pipeline, Ollama local LLM fallback &amp; 20/20 passing backend contract tests</li>
+                        </ul>
+                    </div>
+                    <div class="project-actions-row">
+                        <button class="btn-case-study" onclick="openCaseStudy('interviewai')">
+                            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                            What It Solves · Case Study
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Project 9: People.ai -->
+                <div class="project-card reveal reveal-delay-3" data-category="research">
+                    <div class="project-thumb" onclick="openCaseStudy('peopleai')">
+                        <img src="assets/projects/peopleai-poster.jpg" alt="People.AI ICNGCIS-25 Conference Research Poster" loading="lazy">
+                        <div class="project-thumb-overlay">
+                            <span class="project-thumb-pill">Patented · ICNGCIS-25 Poster</span>
+                            <span class="project-thumb-pill">60% Time Reduction</span>
+                        </div>
+                    </div>
                     <div class="project-top">
                         <div class="project-icon">🧠</div>
                         <div class="project-links">
@@ -2824,68 +3694,208 @@
                             </a>
                         </div>
                     </div>
-                    <h3 class="project-title">People.ai — AI Recruitment System</h3>
+                    <h3 class="project-title">People.ai — Patented AI Recruitment System</h3>
                     <div class="project-badges">
-                        <span class="badge badge-patented">🔒 Patented</span>
+                        <span class="badge badge-patented">🔒 Patented · ICNGCIS-25</span>
                         <span class="badge badge-year">2025</span>
                     </div>
                     <p class="project-desc">
-                        Patented AI system for faculty recruitment — predicts candidate fitment and retention scores using ML, reducing manual evaluation time by 60%.
+                        Patented AI system for institutional faculty recruitment — integrates AICTE rule validation, Big Five psychometrics, and Random Forest fitment &amp; retention scoring, cutting manual review time by 60%.
                     </p>
                     <div class="project-tags">
                         <span class="tag">Python</span>
                         <span class="tag">Scikit-learn</span>
                         <span class="tag">Random Forest</span>
+                        <span class="tag">Big Five OCEAN</span>
                         <span class="tag">Supabase</span>
-                        <span class="tag">PostgreSQL</span>
                         <span class="tag">REST APIs</span>
                     </div>
                     <div class="project-details">
                         <div class="project-details-title">Key Highlights</div>
                         <ul>
-                            <li>Contributor to a <strong>patented AI recruitment system</strong> with predictive fitment and retention scores</li>
-                            <li>Engineered the core ML pipeline: data parsing, <strong>Big Five trait integration</strong>, multi-class fitment models</li>
-                            <li>Validated using <strong>5-fold cross-validation and ROC-based threshold tuning</strong></li>
-                            <li>Designed <strong>prediction-serving architecture</strong> reducing manual evaluation time by <strong>60%</strong></li>
+                            <li>Contributor to a <strong>patented AI recruitment system</strong> presented at ICNGCIS-25</li>
+                            <li>Engineered ML pipeline: resume parsing, <strong>Big Five psychometric integration</strong> &amp; multi-class fitment scoring</li>
+                            <li>Validated with <strong>5-fold CV &amp; ROC tuning</strong>, cutting manual evaluation time by <strong>60%</strong></li>
                         </ul>
+                    </div>
+                    <div class="project-actions-row">
+                        <button class="btn-case-study" onclick="openCaseStudy('peopleai')">
+                            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                            What It Solves · Case Study
+                        </button>
                     </div>
                 </div>
 
-                <!-- Project 5: Thyroid -->
-                <div class="project-card reveal reveal-delay-2" data-category="research">
+                <!-- Project 10: Thyroid Disease Detection -->
+                <div class="project-card reveal reveal-delay-1" data-category="research">
+                    <div class="project-thumb" onclick="openCaseStudy('thyroid')">
+                        <img src="assets/projects/thyroid-eda.png" alt="Thyroid Disease Detection Clinical EDA &amp; Feature Distribution" loading="lazy">
+                        <div class="project-thumb-overlay">
+                            <span class="project-thumb-pill">99.32% Test · 99.25% 10-Fold CV</span>
+                            <span class="project-thumb-pill">5 Models Benchmarked</span>
+                        </div>
+                    </div>
                     <div class="project-top">
                         <div class="project-icon">🔬</div>
                         <div class="project-links">
-                            <a href="https://github.com/AARUSH-WALI" class="project-link" target="_blank" rel="noopener" aria-label="GitHub">
+                            <a href="https://colab.research.google.com/drive/11VHz4GZ3GQ0TExxvnh3fAkIKavtxAG8T?usp=sharing" class="project-link" target="_blank" rel="noopener" aria-label="Open Google Colab Notebook" title="Open Google Colab Notebook">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                            </a>
+                            <a href="https://github.com/AARUSH-WALI/Thyroid-Disease-Detection" class="project-link" target="_blank" rel="noopener" aria-label="GitHub Repository" title="View on GitHub">
                                 <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
                             </a>
                         </div>
                     </div>
                     <h3 class="project-title">Thyroid Disease Detection System</h3>
                     <div class="project-badges">
-                        <span class="badge badge-research">⚙️ Research Project</span>
+                        <span class="badge badge-research">⚙️ Clinical ML Benchmark</span>
                         <span class="badge badge-year">2024</span>
                     </div>
                     <p class="project-desc">
-                        ML classification system detecting thyroid disorders — benchmarked Logistic Regression, SVM, and Random Forest achieving 95% accuracy.
+                        4-class clinical thyroid classification pipeline (3,772 records, 30 hormone/lab features) with KNN missing-value imputation, class balancing &amp; 5-model benchmarking achieving 99.32% test accuracy.
                     </p>
                     <div class="project-tags">
                         <span class="tag">Python</span>
                         <span class="tag">Scikit-learn</span>
-                        <span class="tag">Pandas</span>
-                        <span class="tag">NumPy</span>
-                        <span class="tag">EDA</span>
-                        <span class="tag">Feature Eng.</span>
+                        <span class="tag">KNN Imputer</span>
+                        <span class="tag">Imbalanced-Learn</span>
+                        <span class="tag">Random Forest</span>
+                        <span class="tag">Colab</span>
                     </div>
                     <div class="project-details">
                         <div class="project-details-title">Key Highlights</div>
                         <ul>
-                            <li>Trained and benchmarked <strong>Logistic Regression, SVM, and Random Forest</strong> models on clinical thyroid data</li>
-                            <li>Achieved <strong>95% classification accuracy</strong> through thorough EDA, data cleaning, and feature engineering</li>
-                            <li>Conducted performance benchmarking using precision, recall, F1-score, and ROC-AUC</li>
-                            <li>Complete pipeline: data ingestion → cleaning → EDA → feature engineering → model training → evaluation</li>
+                            <li>Benchmarked <strong>Logistic Regression (76.1%), SVM (80.5%), KNN (95.5%), Decision Tree (98.2%), and Random Forest (99.32%)</strong></li>
+                            <li>Achieved <strong>99.25% mean 10-fold CV accuracy</strong> &amp; 0.99 weighted F1 after KNN hormone imputation and class balancing</li>
+                            <li>Full source notebook, benchmark tables &amp; EDA plots published on GitHub &amp; Google Colab</li>
                         </ul>
                     </div>
+                    <div class="project-actions-row">
+                        <button class="btn-case-study" onclick="openCaseStudy('thyroid')">
+                            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                            What It Solves · Case Study
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== CREATOR & MEDIA ENGINEERING (GEN INFO) ===== -->
+    <section class="section" id="creator">
+        <div class="container">
+            <div class="section-header reveal">
+                <h2 class="section-title">Creator &amp; Media Engineering — GEN INFO</h2>
+                <div class="section-line"></div>
+            </div>
+
+            <div class="creator-hero-card reveal">
+                <div>
+                    <div class="creator-channel-tag">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+                        GEN INFO · @small_info_big_impact
+                    </div>
+                    <h3 class="creator-title">Real Stories. A Deeper Look.</h3>
+                    <p class="creator-desc">
+                        Founder &amp; Creator of <strong>GEN INFO</strong> — an investigative Hindi/Hinglish documentary &amp; Shorts channel breaking down Indian megaprojects, engineering marvels, digital infrastructure, and everyday consumer psychology. Built on a <strong>Human-in-the-Loop Hybrid Pipeline</strong>: story research, narrative direction, editorial judgment, and voiceover/audio curation are creator-led, while <strong>Remotion (React TSX) animated infographics</strong>, <strong>FFmpeg -14 LUFS loudness mastering</strong>, kinetic <code>.ass</code> subtitles, and YouTube/Meta API packaging are engineered cleanly in code.
+                    </p>
+                    <div class="creator-workflow-pills">
+                        <span class="tag">Human Storytelling &amp; Audio</span>
+                        <span class="tag">Remotion (React TSX)</span>
+                        <span class="tag">FFmpeg Mastering</span>
+                        <span class="tag">Kinetic .ASS Captions</span>
+                        <span class="tag">YouTube Data API v3</span>
+                        <span class="tag">Meta Graph API</span>
+                    </div>
+                    <div style="display: flex; flex-wrap: wrap; gap: 12px;">
+                        <a href="https://youtube.com/@small_info_big_impact?si=8u1mMUtAJJQc678q" class="btn btn-primary" target="_blank" rel="noopener">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+                            Visit GEN INFO on YouTube
+                        </a>
+                        <button class="btn btn-secondary" onclick="openCaseStudy('geninfo')">
+                            View Pipeline Architecture
+                        </button>
+                    </div>
+                </div>
+                <div class="creator-metrics-grid">
+                    <div class="creator-metric-box">
+                        <div class="creator-metric-val">45+</div>
+                        <div class="creator-metric-lbl">16:9 Documentaries &amp; 9:16 Shorts</div>
+                    </div>
+                    <div class="creator-metric-box">
+                        <div class="creator-metric-val">122%</div>
+                        <div class="creator-metric-lbl">Avg Shorts Loop Retention</div>
+                    </div>
+                    <div class="creator-metric-box">
+                        <div class="creator-metric-val">31.8%</div>
+                        <div class="creator-metric-lbl">Long-Form Avg Retention</div>
+                    </div>
+                    <div class="creator-metric-box">
+                        <div class="creator-metric-val">~23%</div>
+                        <div class="creator-metric-lbl">Like-to-View Engagement</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Featured Live YouTube Documentaries (Click-to-Play Lazy Embeds) -->
+            <div class="creator-videos-grid reveal">
+                <div class="video-showcase-card">
+                    <div class="video-frame-wrap" onclick="loadYouTubePlayer(this, 'qFyqNvrNo-Y', 'Atal Setu Documentary')" title="Click to play on site">
+                        <img src="https://i.ytimg.com/vi/qFyqNvrNo-Y/hqdefault.jpg" alt="Atal Setu 21.8 km Sea Bridge Documentary" loading="lazy">
+                        <div class="video-play-btn">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+                        </div>
+                    </div>
+                    <div class="video-card-body">
+                        <div class="video-card-title">Atal Setu: Samundar Ke Upar 21.8 km Highway Kaise Bana?</div>
+                        <div class="video-card-sub">India's Longest Sea Bridge · Custom Remotion Engineering Cutaways</div>
+                    </div>
+                </div>
+
+                <div class="video-showcase-card">
+                    <div class="video-frame-wrap" onclick="loadYouTubePlayer(this, 'Uh5edelGbL0', 'Zojila Tunnel Documentary')" title="Click to play on site">
+                        <img src="https://i.ytimg.com/vi/Uh5edelGbL0/hqdefault.jpg" alt="Zojila Tunnel Himalayan Engineering Documentary" loading="lazy">
+                        <div class="video-play-btn">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+                        </div>
+                    </div>
+                    <div class="video-card-body">
+                        <div class="video-card-title">Zojila Tunnel: Pahaad Ke Neeche Bharat Ki Sabse Khatarnak Engineering</div>
+                        <div class="video-card-sub">Kashmir–Ladakh Lifeline · Voice-Synced Blueprint Camera Tours</div>
+                    </div>
+                </div>
+
+                <div class="video-showcase-card">
+                    <div class="video-frame-wrap" onclick="loadYouTubePlayer(this, 'ddrtj1Q33bo', 'Subscription Trap Documentary')" title="Click to play on site">
+                        <img src="https://i.ytimg.com/vi/ddrtj1Q33bo/hqdefault.jpg" alt="The ₹1 UPI AutoPay &amp; Subscription Trap Documentary" loading="lazy">
+                        <div class="video-play-btn">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+                        </div>
+                    </div>
+                    <div class="video-card-body">
+                        <div class="video-card-title">Why You Own Nothing Anymore | ₹1 UPI AutoPay &amp; Subscription Trap</div>
+                        <div class="video-card-sub">Consumer Finance Deep Dive · Dark Pattern Economics Breakdown</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Local Documentary Production Thumbnails Gallery -->
+            <div class="creator-thumb-strip reveal">
+                <div class="creator-thumb-item" onclick="openLightbox('assets/projects/geninfo-cibil.jpg', 'GEN INFO — India CIBIL Score Formula (1080p Production Thumbnail)')">
+                    <img src="assets/projects/geninfo-cibil.jpg" alt="CIBIL Score Formula Documentary Thumbnail" loading="lazy">
+                    <div class="creator-thumb-cap">CIBIL Score Formula India</div>
+                </div>
+                <div class="creator-thumb-item" onclick="openLightbox('assets/projects/geninfo-navic.jpg', 'GEN INFO — GPS &amp; NavIC Atomic Clocks (1080p Production Thumbnail)')">
+                    <img src="assets/projects/geninfo-navic.jpg" alt="GPS and NavIC Atomic Clocks Thumbnail" loading="lazy">
+                    <div class="creator-thumb-cap">GPS &amp; NavIC Atomic Clocks</div>
+                </div>
+                <div class="creator-thumb-item" onclick="openLightbox('assets/projects/geninfo-qr.jpg', 'GEN INFO — Hidden Math Inside UPI QR Codes (1080p Production Thumbnail)')">
+                    <img src="assets/projects/geninfo-qr.jpg" alt="QR Code Math India Thumbnail" loading="lazy">
+                    <div class="creator-thumb-cap">QR Code Engineering &amp; Math</div>
+                </div>
+                <div class="creator-thumb-item" onclick="openLightbox('assets/projects/geninfo-metro.jpg', 'GEN INFO — Inside Delhi Metro Infrastructure (1080p Production Thumbnail)')">
+                    <img src="assets/projects/geninfo-metro.jpg" alt="Delhi Metro Engineering Thumbnail" loading="lazy">
+                    <div class="creator-thumb-cap">Delhi Metro Megaproject</div>
                 </div>
             </div>
         </div>
@@ -2992,6 +4002,8 @@
                         <span class="skill-tag">Next.js</span>
                         <span class="skill-tag">WebAssembly</span>
                         <span class="skill-tag">Transformers.js</span>
+                        <span class="skill-tag">Three.js</span>
+                        <span class="skill-tag">Remotion</span>
                         <span class="skill-tag">HTML5 Canvas</span>
                         <span class="skill-tag">Vite</span>
                     </div>
@@ -3026,6 +4038,9 @@
                         <span class="skill-tag">Pandas</span>
                         <span class="skill-tag">NumPy</span>
                         <span class="skill-tag">Feature Engineering</span>
+                        <span class="skill-tag">MediaPipe</span>
+                        <span class="skill-tag">YOLOv8</span>
+                        <span class="skill-tag">FAISS / BM25</span>
                         <span class="skill-tag">MLOps</span>
                         <span class="skill-tag">LLMs</span>
                         <span class="skill-tag">Prompt Engineering</span>
@@ -3089,10 +4104,10 @@
                     <div class="edu-meta">
                         <span>
                             <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-                            2022 – 2026
+                            2022 – 2026 · Graduated
                         </span>
                         <span class="cgpa-highlight">
-                            CGPA: 8.8 / 10
+                            CGPA: 8.87 / 10
                         </span>
                     </div>
                 </div>
@@ -3130,6 +4145,20 @@
                                 <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
                             </span>
                         </a>
+                        <div class="cert-card" onclick="openLightbox('assets/certs/academic-excellence.jpg', 'MIET Jammu — Academic Excellence Award')">
+                            <span class="cert-number">05</span>
+                            <span class="cert-name">Academic Excellence Award — MIET Jammu</span>
+                            <span class="cert-arrow">
+                                <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+                            </span>
+                        </div>
+                        <div class="cert-card" onclick="openLightbox('assets/projects/peopleai-poster.jpg', 'ICNGCIS-25 International Conference Poster — People.AI')">
+                            <span class="cert-number">06</span>
+                            <span class="cert-name">ICNGCIS-25 Conference Poster — People.AI</span>
+                            <span class="cert-arrow">
+                                <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+                            </span>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -3780,10 +4809,325 @@
                 });
             }
         })();
+
+        // ====== CASE STUDY & LIGHTBOX ENGINE ======
+        const CASE_STUDIES = {
+            editodoc: {
+                title: 'EditoDoc 2.0 — Privacy-First Document & Exam Ecosystem',
+                subtitle: 'Live Production Platform · Zero-Egress WebAssembly + Forensic Python Engine',
+                problem: 'Millions of Indian exam (UPSC, SSC, NEET, JKSSB) and international visa (US DS-160) applicants upload sensitive Aadhaar cards, passports, and signatures to ad-heavy server websites. Worse, standard web PDF editors apply "fake redaction" by drawing white boxes over confidential text—leaving raw text easily copyable in the PDF content stream.',
+                solution: [
+                    '100% Zero-Egress Client Processing: Runs quantized MODNet (13 MB ONNX via Hugging Face Transformers.js), binary-search JPEG KB compression, HEIC conversion, and pdf-lib/pdfjs transformations strictly inside the browser.',
+                    'Forensic PDF Content-Stream Backend: FastAPI + PyMuPDF physically strips character glyphs from PDF content-stream operators and fills backgrounds using vectorised NumPy 5px-ring mode color matching and 3-tier font resolution.',
+                    'Exam & GIS Ecosystem: 3,110+ official CBT/PYQ questions (including JKSSB 2026 papers), 62 exam/visa presets, 41 interactive d3-geo India & WorldInfo maps, and a browser-native MediaPipe Touchless Pad.',
+                    'Production Monetization & Security: Razorpay micro-passes (₹19–₹159) protected by HMAC-SHA256 verification, hardened Supabase PostgreSQL RLS policies, stealth 404 admin routes, and 200+ SEO pre-rendered pages.'
+                ],
+                metrics: ['200+ Pre-Rendered Routes', '₹0 File Egress Liability', '3,110+ Official PYQs', '41 Interactive GIS Maps', '62 Exam Presets'],
+                gallery: [
+                    { src: 'assets/projects/editodoc-preview.jpg', caption: 'EditoDoc 2.0 Flagship Platform Preview' },
+                    { src: 'assets/projects/touchless-pad.jpg', caption: 'Integrated Browser Touchless Pad & Air Canvas (/touchless-pad)' }
+                ],
+                links: [
+                    { label: 'Visit Live App (editodoc.com)', url: 'https://editodoc.com', primary: true },
+                    { label: 'Try Touchless Pad', url: 'https://editodoc.com/touchless-pad', primary: false }
+                ]
+            },
+            mlops: {
+                title: 'MLOps-in-a-Box — One-Command GCP Vertex AI Platform',
+                subtitle: 'Open-Source Infrastructure CLI & Terraform Suite',
+                problem: 'ML engineers and startups lose weeks stitching together GCP VPC networking, IAM roles, Artifact Registry, Vertex AI endpoints, CI/CD service keys, monitoring, and billing safeguards—often leaving idle cloud GPUs/CPUs running up surprise bills.',
+                solution: [
+                    'Modular Infrastructure-as-Code: Composes 8 reusable Terraform modules (bootstrap, VPC network, least-privilege IAM, Artifact Registry, GCS, Vertex Endpoint, Cloud Monitoring, and Billing Budgets).',
+                    'Keyless Enterprise Security: Eliminates long-lived JSON service keys via GitHub Actions OIDC Workload Identity Federation (WIF) and automated Checkov IaC security scans.',
+                    'Built-in Observability & Cost Guardrails: Deploys p50/p95/p99 latency dashboards, scheduled statistical feature-drift Cloud Functions, and automated 2-hour idle endpoint shutdown.'
+                ],
+                metrics: ['8 Terraform Modules', '< 30 Min Full Provisioning', 'Zero Long-Lived Keys (WIF)', 'Auto 2h Idle Shutdown'],
+                gallery: [],
+                links: [
+                    { label: 'View Repository on GitHub', url: 'https://github.com/AARUSH-WALI/mlops-in-a-box', primary: true }
+                ]
+            },
+            mvpbuilds: {
+                title: 'MVP Builds — Freelance Studio & SaaS Marketplace',
+                subtitle: 'Live Next.js 16 + Three.js + Supabase Commerce Engine',
+                problem: 'Launching custom freelance engineering portals and downloadable project marketplaces requires balancing interactive 3D visual credibility with secure authentication, instant payment webhooks, and protected digital fulfillment.',
+                solution: [
+                    'Interactive Visual Architecture: Built with Next.js 16 App Router, React 19, Three.js (@react-three/fiber), GSAP, and Lenis smooth scrolling.',
+                    'Tamper-Proof Commerce Flow: Timing-safe Razorpay signature/webhook verification, dynamic coupon logic, and signed access-controlled asset downloads.',
+                    'End-to-End Admin & Client Portals: Complete Supabase PostgreSQL/SSR backend managing orders, hire requests, services, pricing tiers, and testimonials.'
+                ],
+                metrics: ['Next.js 16 + React 19', '3D Three.js Hero', 'Timing-Safe Razorpay Webhooks', 'Full Admin CMS'],
+                gallery: [],
+                links: [
+                    { label: 'Visit Live Studio (mvp-builds.vercel.app)', url: 'https://mvp-builds.vercel.app', primary: true }
+                ]
+            },
+            documind: {
+                title: 'DocuMind AI — Offline Multi-Agent Hybrid RAG',
+                subtitle: 'FAISS + BM25 Reciprocal Rank Fusion Document Intelligence',
+                problem: 'Standard RAG wrappers miss exact acronyms/formulas when using vector search alone, hallucinate across multi-PDF uploads, strip LaTeX math formatting, and require sending private academic or legal PDFs to paid external APIs.',
+                solution: [
+                    'Hybrid Retrieval + RRF: Combines dense FAISS semantic search (MiniLM-L6-v2) with sparse BM25 Okapi keyword retrieval fused via Reciprocal Rank Fusion, plus pre-computed tabular analysis and strict document isolation.',
+                    '4-Agent Orchestration: Routes queries through Intent, Query Expansion, Passage Inspector, and Academic Synthesis agents with KaTeX math sanitization.',
+                    '100% Offline Capable: Runs locally via Ollama (or switches cleanly to Groq/HuggingFace/extractive fallback) with page-level source citations and Markdown/PDF export.'
+                ],
+                metrics: ['FAISS + BM25 Hybrid RRF', '4-Agent Pipeline', '100% Offline (Ollama)', 'Page-Level Citations'],
+                gallery: [],
+                links: [
+                    { label: 'View Repository on GitHub', url: 'https://github.com/AARUSH-WALI/RAG_Based_Doc_Analysis', primary: true }
+                ]
+            },
+            wildguard: {
+                title: 'WildGuard AI — Agricultural Perimeter Defense & Census',
+                subtitle: 'Dual-Model YOLOv8 Edge Computer Vision System',
+                problem: 'Pre-trained MS-COCO models contain zero classes for crop-raiding primates (monkeys/langurs), frequently misclassify back-turned monkeys as bears, and confuse farm workers with intruders—causing single-frame siren fatigue.',
+                solution: [
+                    'Primate Gap Fine-Tuning: Curated 5,355 Roboflow images including farm worker and orchard foliage hard negatives, reaching 75.1% mAP₅₀.',
+                    'Hierarchical Dual-Model Arbitration: Base COCO suppresses false primate boxes overlapping humans/livestock, while troop-context relabeling converts solitary low-confidence bear misclassifications inside monkey troops.',
+                    'Temporal Persistence & Polygon Fencing: Requires ≥ 2.0s continuous spatial presence inside farm boundary coordinates before streaming Socket.IO alerts and Web Audio sirens—tracking a distinct "Today vs. 7-Day" intrusion census.'
+                ],
+                metrics: ['75.1% mAP₅₀ on Custom Primates', '5,355 Training Images', '≥ 2.0s Temporal Filter', 'Zero False Worker Alerts'],
+                gallery: [
+                    { src: 'assets/projects/wildguard-detection.jpg', caption: 'Validation Batch Bounding Box Detections' },
+                    { src: 'assets/projects/wildguard-metrics.png', caption: 'YOLOv8 Training & Validation Loss/mAP Curves' },
+                    { src: 'assets/projects/wildguard-pr.png', caption: 'Precision-Recall Curve (75.1% mAP₅₀)' }
+                ],
+                links: [
+                    { label: 'View Repository on GitHub', url: 'https://github.com/AARUSH-WALI/YOLO-base-FarmAnimalRiskDetection', primary: true }
+                ]
+            },
+            airmouse: {
+                title: 'A2-SCI — Touchless Spatial Computing & Air Mouse',
+                subtitle: 'Sterile Surgical PACS & Browser AirCanvas (Live on EditoDoc)',
+                problem: 'Surgeons in sterile operating rooms cannot touch shared mice to inspect CT/MRI DICOM slices, motor-impaired users struggle with involuntary hand tremors on standard sensors, and educators need friction-free whiteboarding without hardware styluses.',
+                solution: [
+                    '4-Stage Kinematic Pipeline: Tracks 21 3D MediaPipe skeletal landmarks paired with Bi-LSTM temporal gesture recognition (98.4% accuracy at 38 ms end-to-end latency).',
+                    'Tremor Suppression: Adaptive One-Euro filtering rejects neuromuscular hand jitter, delivering < 1.2 px cursor stillness at rest.',
+                    'Dual Deployment: Runs natively for sterile PACS CT/MRI slice/Hounsfield density navigation AND runs 100% client-side inside EditoDoc (/touchless-pad) with scale-invariant 3D pinch inking and geometric shape auto-correction.'
+                ],
+                metrics: ['98.4% Gesture Accuracy', '38 ms Optical Latency', '< 1.2 px Rest Stillness', 'Live in Browser on EditoDoc'],
+                gallery: [
+                    { src: 'assets/projects/touchless-pad.jpg', caption: 'Browser-Native Touchless Pad & Air Canvas on EditoDoc' }
+                ],
+                links: [
+                    { label: 'Try Live on EditoDoc (/touchless-pad)', url: 'https://editodoc.com/touchless-pad', primary: true },
+                    { label: 'View TouchlessMouse Repo', url: 'https://github.com/AARUSH-WALI/TouchlessMouse', primary: false }
+                ]
+            },
+            bodyrunner: {
+                title: 'BodyRunner — On-Device Camera Pose Endless Runner',
+                subtitle: 'Privacy-First MediaPipe Full-Body Web Game',
+                problem: 'Fitness and motion-control browser games typically require specialized hardware sensors or upload webcam streams to external servers—creating privacy anxiety and heavy latency.',
+                solution: [
+                    '1:1 Body-Motion Mirroring: Self-hosted WebAssembly MediaPipe Pose Landmarker extracts jump impulses, crouch compression, shoulder roll, and lane lean at 60 FPS with One-Euro smoothing.',
+                    'Zero-Upload Security Architecture: Strict CSP (connect-src \'self\') guarantees zero video frames ever leave the device, with immediate camera track teardown on pause or tab switch.',
+                    'Complete Interactive World: 4 progressive Kinetic Loom levels, an Interactive Movement Coach calibration demo, procedural Web Audio SFX, and Supabase leaderboards.'
+                ],
+                metrics: ['100% On-Device Pose ML', '4 Progressive Sky Worlds', 'Zero Video Uploads (Strict CSP)', 'Keyboard & Touch Fallbacks'],
+                gallery: [
+                    { src: 'assets/projects/bodyrunner-hero.webp', caption: 'BodyRunner Kinetic Loom World Art' },
+                    { src: 'assets/projects/bodyrunner-pose.webp', caption: 'Real-Time Camera Pose Calibration Mechanics' },
+                    { src: 'assets/projects/bodyrunner-victory.webp', caption: 'Lumi Character Victory Screen' }
+                ],
+                links: [
+                    { label: 'Play BodyRunner Live', url: 'https://bodyrunner.vercel.app', primary: true }
+                ]
+            },
+            interviewai: {
+                title: 'InterviewAI — Local-First Multi-Modal Mock Interviewer',
+                subtitle: 'Acoustic, Visual & Semantic Readiness Engine (20/20 Tests Passing)',
+                problem: 'Text-only LLM interview bots miss how candidates actually sound and look under pressure—ignoring speaking pace, vocal jitter, filler words, gaze stability, and structured STAR delivery.',
+                solution: [
+                    'Resume-Aware & PII-Redacted: Parses PDF/DOCX resumes (PyMuPDF + spaCy), redacts personal identifiers before question synthesis, and balances technical, system-design, and STAR prompts.',
+                    '3 Simultaneous Checkpoints: Extracts vocal pitch/jitter/HNR (Parselmouth), facial composure/eye contact (on-device WASM MediaPipe), and faster-whisper filler/STAR linguistics.',
+                    'Dual Diagnostic Reports: Synthesizes Confidence vs. Answer Perfectness into 2×2 quadrant coaching, topic radars, and custom study roadmaps—validated by 20/20 backend tests.'
+                ],
+                metrics: ['3 Simultaneous Checkpoints', 'Dual Readiness Reports', 'PII-Redacted Local Pipeline', '20/20 Pytest Suite Passed'],
+                gallery: [],
+                links: [
+                    { label: 'View Repository on GitHub', url: 'https://github.com/AARUSH-WALI/InterviewAI', primary: true }
+                ]
+            },
+            peopleai: {
+                title: 'People.ai — Patented AI Faculty Recruitment Intelligence',
+                subtitle: 'Patented Institutional ML System · Presented at ICNGCIS-25',
+                problem: 'University faculty hiring committees spend weeks manually screening hundreds of CVs against regulatory eligibility norms while trying to gauge long-term role fitment and retention risk.',
+                solution: [
+                    'End-to-End Intelligence Pipeline: Automates CV parsing, AICTE regulatory rule validation, Big Five (OCEAN) psychometric feature integration, and peer-group benchmarking.',
+                    'Validated Predictive Classifiers: Trained Random Forest multi-class fitment and binary retention models using 5-fold cross-validation and ROC-threshold tuning.',
+                    'RBAC Serving API: Built production REST APIs over Supabase PostgreSQL to serve ranked candidate fitment scores directly to hiring panels.'
+                ],
+                metrics: ['Patented AI System', '60% Faster Evaluation', '5-Fold CV + ROC Tuning', 'ICNGCIS-25 Presented'],
+                gallery: [
+                    { src: 'assets/projects/peopleai-poster.jpg', caption: 'People.AI Conference Research Poster (ICNGCIS-25)' }
+                ],
+                links: []
+            },
+            thyroid: {
+                title: 'Thyroid Disease Detection System',
+                subtitle: '4-Class Clinical Hormone Classification & 5-Model Benchmark',
+                problem: 'Clinical thyroid datasets contain heavy class imbalance across hypothyroid subclasses and frequent missing hormone measurements (TSH, T3, TT4, T4U, FTI)—degrading naive classifiers on minority diagnoses.',
+                solution: [
+                    'Clinical Data Imputation & Balancing: Replaced malformed clinical values across 3,772 records (30 features), applied KNNImputer to preserve correlated hormone distributions, and balanced minority classes via oversampling.',
+                    'Systematic 5-Algorithm Benchmark: Evaluated Logistic Regression (76.05%), SVM RBF (80.50%), KNN (95.55%), Decision Tree (98.24%), and Random Forest Entropy (99.32%).',
+                    'Cross-Validated Generalization: Verified Random Forest at 99.25% mean 10-fold CV accuracy and 0.99 weighted F1-score, with interactive clinical input validation.'
+                ],
+                metrics: ['99.32% Test Accuracy', '99.25% 10-Fold CV', '5 Classifiers Benchmarked', '3,772 Clinical Records'],
+                gallery: [
+                    { src: 'assets/projects/thyroid-eda.png', caption: 'Clinical Feature & Hormone Distribution EDA' },
+                    { src: 'assets/projects/thyroid-balance.png', caption: 'Class Imbalance Handling Visualization' }
+                ],
+                links: [
+                    { label: 'View Code & Plots on GitHub', url: 'https://github.com/AARUSH-WALI/Thyroid-Disease-Detection', primary: true },
+                    { label: 'Open Google Colab Notebook', url: 'https://colab.research.google.com/drive/11VHz4GZ3GQ0TExxvnh3fAkIKavtxAG8T?usp=sharing', primary: false }
+                ]
+            },
+            geninfo: {
+                title: 'GEN INFO — Hybrid Documentary & Content Engineering Pipeline',
+                subtitle: 'Human Storytelling & Voice Direction + Automated Visual Production',
+                problem: 'Explaining complex Indian engineering feats (Atal Setu, Zojila Tunnel, NavIC) and financial systems with cinematic clarity typically takes small teams days of repetitive video assembly, multi-track loudness leveling, and caption timing.',
+                solution: [
+                    'Human-in-the-Loop Creative Core: Story ideation, factual verification, narrative pacing, and creator voiceover/audio curation stay firmly under human editorial judgment.',
+                    'Code-Driven Visual Assembly: Built a React/Remotion animation engine (ZojilaInteractiveShot pattern) with voice-synced blueprint camera tours and custom 1080p data boards.',
+                    'Broadcast Mastering & Distribution: Automated FFmpeg -14.0 LUFS stereo normalization, precision .ASS kinetic Shorts captions, and YouTube Data API v3 / Meta Graph API publishing.'
+                ],
+                metrics: ['45+ Published Videos', '122% Avg Shorts Retention', '31.8% Long-Form Retention', '-14 LUFS Broadcast Spec'],
+                gallery: [
+                    { src: 'assets/projects/geninfo-cibil.jpg', caption: 'CIBIL Score Formula India — 1080p Thumbnail' },
+                    { src: 'assets/projects/geninfo-navic.jpg', caption: 'GPS & NavIC Atomic Clocks — 1080p Thumbnail' },
+                    { src: 'assets/projects/geninfo-qr.jpg', caption: 'UPI QR Code Mathematics — 1080p Thumbnail' },
+                    { src: 'assets/projects/geninfo-metro.jpg', caption: 'Delhi Metro Infrastructure — 1080p Thumbnail' }
+                ],
+                links: [
+                    { label: 'Visit GEN INFO Channel (@small_info_big_impact)', url: 'https://youtube.com/@small_info_big_impact?si=8u1mMUtAJJQc678q', primary: true }
+                ]
+            }
+        };
+
+        function openCaseStudy(key) {
+            const data = CASE_STUDIES[key];
+            const modal = document.getElementById('caseStudyModal');
+            if (!data || !modal) return;
+
+            document.getElementById('csTitle').textContent = data.title;
+            document.getElementById('csSubtitle').textContent = data.subtitle;
+            document.getElementById('csProblem').textContent = data.problem;
+
+            const solList = document.getElementById('csSolution');
+            solList.innerHTML = data.solution.map(item => `<li>${item}</li>`).join('');
+
+            const metricsEl = document.getElementById('csMetrics');
+            metricsEl.innerHTML = data.metrics.map(m => `<span class="case-metric-pill">✓ ${m}</span>`).join('');
+
+            const galleryWrap = document.getElementById('csGalleryWrap');
+            const galleryEl = document.getElementById('csGallery');
+            if (data.gallery && data.gallery.length) {
+                galleryWrap.style.display = 'block';
+                galleryEl.innerHTML = data.gallery.map(img => `
+                    <div class="case-gallery-item" onclick="openLightbox('${img.src}', '${img.caption.replace(/'/g, "\\'")}')">
+                        <img src="${img.src}" alt="${img.caption}" loading="lazy">
+                        <div class="case-gallery-caption">${img.caption}</div>
+                    </div>
+                `).join('');
+            } else {
+                galleryWrap.style.display = 'none';
+                galleryEl.innerHTML = '';
+            }
+
+            const linksEl = document.getElementById('csLinks');
+            linksEl.innerHTML = (data.links || []).map(l => `
+                <a href="${l.url}" target="_blank" rel="noopener" class="btn ${l.primary ? 'btn-primary' : 'btn-secondary'}" style="padding: 10px 20px; font-size: 0.88rem;">
+                    ${l.label} ↗
+                </a>
+            `).join('');
+
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeCaseStudy() {
+            const modal = document.getElementById('caseStudyModal');
+            if (modal) {
+                modal.classList.remove('active');
+                document.body.style.overflow = '';
+            }
+        }
+
+        function openLightbox(src, caption) {
+            const lb = document.getElementById('lightboxModal');
+            if (!lb) return;
+            document.getElementById('lbImg').src = src;
+            document.getElementById('lbImg').alt = caption || 'Preview';
+            document.getElementById('lbCaption').textContent = caption || '';
+            lb.classList.add('active');
+        }
+
+        function closeLightbox() {
+            const lb = document.getElementById('lightboxModal');
+            if (lb) lb.classList.remove('active');
+        }
+
+        function loadYouTubePlayer(container, videoId, title) {
+            if (!container || container.dataset.loaded) return;
+            container.dataset.loaded = '1';
+            container.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1&rel=0" title="${title}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
+        }
+
+        window.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                const lb = document.getElementById('lightboxModal');
+                if (lb && lb.classList.contains('active')) {
+                    closeLightbox();
+                    return;
+                }
+                const cs = document.getElementById('caseStudyModal');
+                if (cs && cs.classList.contains('active')) {
+                    closeCaseStudy();
+                }
+            }
+        });
     </script>
 
     <!-- ===== TOAST NOTIFICATION CONTAINER ===== -->
     <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+    <!-- ===== CASE STUDY MODAL ===== -->
+    <div class="case-modal-backdrop" id="caseStudyModal" role="dialog" aria-modal="true" aria-labelledby="csTitle" onclick="if(event.target===this) closeCaseStudy()">
+        <div class="case-modal">
+            <div class="case-modal-header">
+                <div>
+                    <h3 class="case-modal-title" id="csTitle">Project Case Study</h3>
+                    <div class="case-modal-subtitle" id="csSubtitle"></div>
+                </div>
+                <button class="case-modal-close" onclick="closeCaseStudy()" aria-label="Close Case Study">✕</button>
+            </div>
+            <div class="case-modal-body">
+                <div class="case-block case-block-problem">
+                    <div class="case-block-label">🎯 What Problem It Solves</div>
+                    <p id="csProblem"></p>
+                </div>
+                <div class="case-block case-block-solution">
+                    <div class="case-block-label">⚙️ Solution &amp; Engineering Gist</div>
+                    <ul id="csSolution"></ul>
+                </div>
+                <div class="case-block case-block-impact">
+                    <div class="case-block-label">📊 Verified Outcomes &amp; Metrics</div>
+                    <div class="case-metrics-row" id="csMetrics"></div>
+                </div>
+                <div id="csGalleryWrap">
+                    <div class="case-block-label" style="margin-bottom: 10px;">🖼️ Visual Proof &amp; Screenshots (Click to Zoom)</div>
+                    <div class="case-gallery" id="csGallery"></div>
+                </div>
+                <div class="case-modal-footer" id="csLinks"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== IMAGE LIGHTBOX ===== -->
+    <div class="lightbox-backdrop" id="lightboxModal" onclick="closeLightbox()">
+        <img id="lbImg" src="" alt="Preview">
+        <div class="lightbox-caption" id="lbCaption"></div>
+    </div>
 
     <!-- ===== COMMAND PALETTE (CMD+K / CTRL+K) ===== -->
     <div class="cmd-palette-backdrop" id="cmdPalette" role="dialog" aria-modal="true" aria-label="Command Palette">
@@ -3804,17 +5148,22 @@
                 </div>
                 <div class="cmd-item" data-action="navigate" data-target="#experience">
                     <div class="cmd-item-icon">💼</div>
-                    <div class="cmd-item-title">Experience & Internships</div>
+                    <div class="cmd-item-title">Experience &amp; Founding</div>
                     <div class="cmd-item-hint">Go to Experience</div>
                 </div>
                 <div class="cmd-item" data-action="navigate" data-target="#projects">
                     <div class="cmd-item-icon">🚀</div>
-                    <div class="cmd-item-title">Featured Projects</div>
+                    <div class="cmd-item-title">Featured Projects (10)</div>
                     <div class="cmd-item-hint">Go to Projects</div>
+                </div>
+                <div class="cmd-item" data-action="navigate" data-target="#creator">
+                    <div class="cmd-item-icon">🎬</div>
+                    <div class="cmd-item-title">GEN INFO YouTube Channel</div>
+                    <div class="cmd-item-hint">Creator &amp; Media Engineering</div>
                 </div>
                 <div class="cmd-item" data-action="navigate" data-target="#publications">
                     <div class="cmd-item-icon">📚</div>
-                    <div class="cmd-item-title">Research & Publications</div>
+                    <div class="cmd-item-title">Research &amp; Publications</div>
                     <div class="cmd-item-hint">Go to Research</div>
                 </div>
                 <div class="cmd-item" data-action="navigate" data-target="#skills">
@@ -3824,12 +5173,12 @@
                 </div>
                 <div class="cmd-item" data-action="navigate" data-target="#education">
                     <div class="cmd-item-icon">🎓</div>
-                    <div class="cmd-item-title">Education & Certifications</div>
+                    <div class="cmd-item-title">Education &amp; Awards</div>
                     <div class="cmd-item-hint">Go to Education</div>
                 </div>
                 <div class="cmd-item" data-action="navigate" data-target="#contact">
                     <div class="cmd-item-icon">✉️</div>
-                    <div class="cmd-item-title">Contact & Inquiries</div>
+                    <div class="cmd-item-title">Contact &amp; Inquiries</div>
                     <div class="cmd-item-hint">Go to Contact</div>
                 </div>
 
@@ -3844,10 +5193,15 @@
                     <div class="cmd-item-title">Toggle Dark / Light Theme</div>
                     <div class="cmd-item-hint">Theme switch</div>
                 </div>
-                <div class="cmd-item" data-action="open-url" data-url="https://drive.google.com/file/d/1Bf83Y5f4y-3NfxkS7V9Dq0a-n9wPqM7s/view?usp=sharing">
+                <div class="cmd-item" data-action="open-url" data-url="resume.pdf">
                     <div class="cmd-item-icon">📄</div>
                     <div class="cmd-item-title">View Official Resume</div>
-                    <div class="cmd-item-hint">Google Drive PDF</div>
+                    <div class="cmd-item-hint">PDF Download</div>
+                </div>
+                <div class="cmd-item" data-action="open-url" data-url="https://youtube.com/@small_info_big_impact?si=8u1mMUtAJJQc678q">
+                    <div class="cmd-item-icon">📺</div>
+                    <div class="cmd-item-title">Open GEN INFO on YouTube</div>
+                    <div class="cmd-item-hint">@small_info_big_impact</div>
                 </div>
                 <div class="cmd-item" data-action="open-url" data-url="https://github.com/AARUSH-WALI">
                     <div class="cmd-item-icon">🐙</div>
@@ -3859,20 +5213,20 @@
                     <div class="cmd-item-title">Open LinkedIn Profile</div>
                     <div class="cmd-item-hint">linkedin.com/in/aarush-wali</div>
                 </div>
-                <div class="cmd-item" data-action="filter-projects" data-filter="ai">
-                    <div class="cmd-item-icon">🤖</div>
-                    <div class="cmd-item-title">Filter Projects: Edge AI & Vision</div>
-                    <div class="cmd-item-hint">WildGuard & A2-SCI</div>
-                </div>
                 <div class="cmd-item" data-action="filter-projects" data-filter="fullstack">
                     <div class="cmd-item-icon">💻</div>
-                    <div class="cmd-item-title">Filter Projects: Full-Stack & Web</div>
-                    <div class="cmd-item-hint">EditoDoc</div>
+                    <div class="cmd-item-title">Filter: Full-Stack &amp; Cloud</div>
+                    <div class="cmd-item-hint">EditoDoc, MLOps-in-a-Box, MVP Builds</div>
+                </div>
+                <div class="cmd-item" data-action="filter-projects" data-filter="ai">
+                    <div class="cmd-item-icon">🤖</div>
+                    <div class="cmd-item-title">Filter: AI, Vision &amp; RAG</div>
+                    <div class="cmd-item-hint">DocuMind, WildGuard, AirMouse, BodyRunner</div>
                 </div>
                 <div class="cmd-item" data-action="filter-projects" data-filter="research">
                     <div class="cmd-item-icon">🔬</div>
-                    <div class="cmd-item-title">Filter Projects: Research & Patents</div>
-                    <div class="cmd-item-hint">People.ai & Thyroid</div>
+                    <div class="cmd-item-title">Filter: Research &amp; ML Systems</div>
+                    <div class="cmd-item-hint">InterviewAI, People.ai, Thyroid ML</div>
                 </div>
             </div>
             <div class="cmd-palette-footer">
